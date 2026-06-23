@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UrbanNest — Modern Living, Curated for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --charcoal: #1C1C1E;
+    --offwhite: #F7F5F0;
+    --sage: #8A9E8C;
+    --brass: #C4974A;
+    --fog: #E8E4DC;
+    --mid: #6B6B6B;
+    --white: #ffffff;
+    --red: #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announce {
+    background: var(--charcoal);
+    color: var(--fog);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    padding: 9px 20px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .announce span { color: var(--brass); font-weight: 600; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(247,245,240,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--fog);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--charcoal); text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--brass); }
+
+  .nav-links {
+    display: flex; gap: 34px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13.5px; font-weight: 500; letter-spacing: 0.5px;
+    color: var(--charcoal); text-decoration: none;
+    text-transform: uppercase; transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1.5px; background: var(--brass);
+    transition: width 0.25s;
+  }
+  .nav-links a:hover { color: var(--brass); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-icons { display: flex; gap: 18px; align-items: center; }
+  .nav-icons button {
+    background: none; border: none; cursor: pointer;
+    font-size: 19px; color: var(--charcoal); transition: color 0.2s;
+    position: relative;
+  }
+  .nav-icons button:hover { color: var(--brass); }
+
+  .cart-badge {
+    position: absolute; top: -6px; right: -7px;
+    background: var(--brass); color: var(--white);
+    font-size: 9px; font-weight: 700;
+    width: 17px; height: 17px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 110px);
+    background: var(--charcoal);
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center; padding: 80px 6% 80px 8%;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 22px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.08; font-weight: 700;
+    color: var(--offwhite); margin-bottom: 24px;
+  }
+  .hero-title em { color: var(--brass); font-style: italic; }
+
+  .hero-sub {
+    font-size: 15.5px; color: #9E9E9E;
+    line-height: 1.7; max-width: 400px; margin-bottom: 42px;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+
+  .btn-primary {
+    background: var(--brass); color: var(--white);
+    border: none; padding: 15px 34px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: #b8863e; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: none; border: 1.5px solid rgba(255,255,255,0.25);
+    color: var(--offwhite); padding: 14px 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+
+  .hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    filter: brightness(0.88);
+  }
+
+  .hero-badge {
+    position: absolute; bottom: 40px; left: -20px;
+    background: var(--offwhite); padding: 20px 26px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  }
+  .hero-badge .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700; color: var(--brass);
+    line-height: 1;
+  }
+  .hero-badge .badge-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--mid); margin-top: 4px;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.4); font-size: 22px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--white); border-bottom: 1px solid var(--fog);
+    display: flex; justify-content: center; gap: 60px;
+    padding: 22px 5%; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500; color: var(--mid);
+  }
+  .trust-item .icon { font-size: 20px; }
+
+  /* ── SECTION SHARED ── */
+  .section { padding: 90px 5%; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--charcoal);
+  }
+  .section-title em { color: var(--brass); font-style: italic; }
+  .section-sub {
+    font-size: 15px; color: var(--mid);
+    max-width: 480px; margin: 14px auto 0;
+    line-height: 1.7; font-weight: 300;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 280px 280px;
+    gap: 16px;
+  }
+  .cat-card {
+    position: relative; overflow: hidden;
+    cursor: pointer; background: var(--fog);
+  }
+  .cat-card:first-child { grid-row: span 2; }
+
+  .cat-card img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.5s ease;
+  }
+  .cat-card:hover img { transform: scale(1.05); }
+
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+    display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 26px;
+  }
+  .cat-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .cat-count {
+    font-size: 12px; color: rgba(255,255,255,0.65);
+    letter-spacing: 1px;
+  }
+  .cat-arrow {
+    margin-top: 10px;
+    width: 36px; height: 36px; border: 1.5px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-size: 16px;
+    transition: all 0.2s;
+  }
+  .cat-card:hover .cat-arrow {
+    background: var(--brass); border-color: var(--brass);
+  }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 28px;
+  }
+
+  .product-card {
+    background: var(--white);
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+  }
+  .product-card:hover { box-shadow: 0 12px 48px rgba(0,0,0,0.1); }
+
+  .product-img-wrap {
+    position: relative; overflow: hidden;
+    aspect-ratio: 4/3; background: var(--fog);
+  }
+  .product-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+  .product-tag {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--charcoal); color: var(--white);
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 5px 10px;
+  }
+  .product-tag.sale { background: var(--red); }
+  .product-tag.new { background: var(--sage); }
+
+  .product-actions {
+    position: absolute; top: 14px; right: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+    opacity: 0; transform: translateX(10px);
+    transition: all 0.25s;
+  }
+  .product-card:hover .product-actions {
+    opacity: 1; transform: translateX(0);
+  }
+  .product-actions button {
+    width: 36px; height: 36px;
+    background: var(--white); border: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    transition: background 0.2s;
+  }
+  .product-actions button:hover { background: var(--brass); color: var(--white); }
+
+  .product-info { padding: 18px 20px 20px; }
+  .product-category {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 7px;
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 600;
+    color: var(--charcoal); margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .product-price {
+    font-size: 17px; font-weight: 600; color: var(--charcoal);
+  }
+  .product-price .old {
+    font-size: 13px; text-decoration: line-through;
+    color: #ABABAB; margin-left: 6px; font-weight: 400;
+  }
+  .product-stars { color: var(--brass); font-size: 11px; letter-spacing: 2px; }
+
+  .add-btn {
+    background: var(--charcoal); color: var(--white);
+    border: none; padding: 9px 16px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .add-btn:hover { background: var(--brass); }
+
+  /* ── FEATURED BANNER ── */
+  .featured-banner {
+    background: var(--charcoal);
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 480px; overflow: hidden;
+  }
+  .fb-left {
+    padding: 70px 8%;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .fb-eyebrow {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--sage); font-weight: 600; margin-bottom: 18px;
+  }
+  .fb-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 52px);
+    font-weight: 700; color: var(--offwhite);
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .fb-title em { color: var(--brass); font-style: italic; }
+  .fb-text {
+    font-size: 15px; color: #9E9E9E;
+    line-height: 1.7; margin-bottom: 36px;
+    font-weight: 300; max-width: 380px;
+  }
+  .fb-price {
+    font-size: 13px; color: var(--mid); margin-bottom: 26px;
+    font-weight: 400; letter-spacing: 0.5px;
+  }
+  .fb-price strong {
+    font-size: 28px; font-weight: 700;
+    color: var(--brass); font-family: 'Playfair Display', serif;
+  }
+  .fb-right { overflow: hidden; }
+  .fb-right img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    filter: brightness(0.85);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-bg { background: var(--white); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .testi-card {
+    background: var(--offwhite);
+    padding: 32px; border-left: 3px solid var(--brass);
+  }
+  .testi-stars { color: var(--brass); font-size: 13px; margin-bottom: 16px; }
+  .testi-text {
+    font-size: 14.5px; line-height: 1.75;
+    color: var(--charcoal); margin-bottom: 22px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--fog); overflow: hidden;
+  }
+  .testi-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .testi-name {
+    font-weight: 600; font-size: 14px; color: var(--charcoal);
+  }
+  .testi-loc {
+    font-size: 12px; color: var(--mid); margin-top: 2px;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: var(--sage);
+    padding: 80px 5%; text-align: center;
+  }
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    color: var(--white); font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .newsletter p {
+    font-size: 15px; color: rgba(255,255,255,0.8);
+    margin-bottom: 34px; font-weight: 300;
+  }
+  .newsletter-form {
+    display: flex; gap: 0; max-width: 480px;
+    margin: 0 auto;
+  }
+  .newsletter-form input {
+    flex: 1; padding: 16px 20px;
+    border: none; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; outline: none;
+    background: var(--white);
+  }
+  .newsletter-form button {
+    background: var(--charcoal); color: var(--white);
+    border: none; padding: 16px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s; white-space: nowrap;
+  }
+  .newsletter-form button:hover { background: var(--brass); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: var(--fog);
+    padding: 72px 5% 36px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 56px;
+  }
+  .footer-brand .logo { color: var(--offwhite); display: inline-block; margin-bottom: 18px; }
+  .footer-brand p {
+    font-size: 13.5px; color: #7A7A7A;
+    line-height: 1.8; font-weight: 300; max-width: 280px;
+    margin-bottom: 28px;
+  }
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid #333;
+    display: flex; align-items: center; justify-content: center;
+    color: #7A7A7A; font-size: 15px;
+    text-decoration: none; transition: all 0.2s; cursor: pointer;
+    background: none; border-radius: 0;
+  }
+  .social-link:hover { border-color: var(--brass); color: var(--brass); }
+
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--offwhite);
+    font-weight: 700; margin-bottom: 22px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a {
+    font-size: 13.5px; color: #7A7A7A;
+    text-decoration: none; transition: color 0.2s; font-weight: 300;
+  }
+  .footer-col a:hover { color: var(--brass); }
+
+  .footer-bottom {
+    border-top: 1px solid #2C2C2E;
+    padding-top: 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; color: #555;
+  }
+  .footer-bottom a { color: #555; text-decoration: none; }
+  .footer-bottom a:hover { color: var(--brass); }
+  .footer-pay { display: flex; gap: 10px; }
+  .pay-chip {
+    background: #2C2C2E; padding: 5px 10px;
+    font-size: 11px; font-weight: 600; color: #888;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 2000; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed; top: 0; right: -420px;
+    width: 400px; max-width: 100vw;
+    height: 100vh; background: var(--white);
+    z-index: 2001; transition: right 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+    display: flex; flex-direction: column;
+  }
+  .cart-drawer.open { right: 0; }
+
+  .cart-head {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--fog);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-head h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+  }
+  .cart-close {
+    background: none; border: none; font-size: 22px;
+    cursor: pointer; color: var(--mid);
+    transition: color 0.2s;
+  }
+  .cart-close:hover { color: var(--charcoal); }
+  .cart-body {
+    flex: 1; overflow-y: auto; padding: 20px 28px;
+  }
+  .cart-item {
+    display: flex; gap: 16px; padding: 16px 0;
+    border-bottom: 1px solid var(--fog);
+  }
+  .cart-item img {
+    width: 76px; height: 76px; object-fit: cover; background: var(--fog);
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name {
+    font-size: 14px; font-weight: 600;
+    color: var(--charcoal); margin-bottom: 5px;
+  }
+  .cart-item-price {
+    font-size: 13px; color: var(--brass); font-weight: 600;
+  }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 10px; margin-top: 10px;
+  }
+  .qty-btn {
+    width: 26px; height: 26px; border: 1px solid var(--fog);
+    background: none; cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .qty-btn:hover { background: var(--brass); border-color: var(--brass); color: var(--white); }
+  .qty-num { font-size: 14px; font-weight: 600; }
+
+  .cart-empty {
+    text-align: center; padding: 60px 20px; color: var(--mid);
+  }
+  .cart-empty .cart-empty-icon { font-size: 50px; margin-bottom: 16px; }
+  .cart-empty p { font-size: 15px; line-height: 1.6; }
+
+  .cart-foot {
+    padding: 20px 28px;
+    border-top: 1px solid var(--fog);
+  }
+  .cart-total {
+    display: flex; justify-content: space-between;
+    margin-bottom: 16px; font-size: 16px;
+  }
+  .cart-total span:first-child { color: var(--mid); }
+  .cart-total span:last-child { font-weight: 700; font-size: 20px; }
+  .checkout-btn {
+    width: 100%; background: var(--charcoal); color: var(--white);
+    border: none; padding: 17px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .checkout-btn:hover { background: var(--brass); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--charcoal); color: var(--white);
+    padding: 14px 26px; font-size: 13.5px;
+    font-weight: 500; z-index: 3000;
+    transition: transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── FILTERS / TABS ── */
+  .filter-tabs {
+    display: flex; gap: 0; justify-content: center;
+    margin-bottom: 46px; flex-wrap: wrap;
+  }
+  .filter-tab {
+    padding: 10px 26px; background: none;
+    border: 1px solid var(--fog); font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+    color: var(--mid); margin-right: -1px;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--charcoal); color: var(--white);
+    border-color: var(--charcoal); z-index: 1;
+  }
+
+  /* ── STATS ── */
+  .stats-bar {
+    background: var(--fog); padding: 52px 5%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center; gap: 24px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700;
+    color: var(--charcoal); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-num span { color: var(--brass); }
+  .stat-label {
+    font-size: 12px; text-transform: uppercase;
+    letter-spacing: 2px; color: var(--mid); font-weight: 500;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 300px; }
+    .hero-left { padding: 60px 6%; }
+    .categories-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .cat-card:first-child { grid-row: span 1; grid-column: span 2; height: 260px; }
+    .featured-banner { grid-template-columns: 1fr; }
+    .fb-right { height: 300px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+    .trust-bar { gap: 20px; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announce">
+  Free shipping on orders over <span>₹4,999</span> &nbsp;·&nbsp; New arrivals every week
+</div>
+
+<!-- Navbar -->
+<nav>
+  <a class="logo" href="#">Urban<span>Nest</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Shop</a></li>
+    <li><a href="#">Collections</a></li>
+    <li><a href="#">Rooms</a></li>
+    <li><a href="#">Sale</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button title="Search">🔍</button>
+    <button title="Wishlist">♡</button>
+    <button title="Account">👤</button>
+    <button title="Cart" onclick="toggleCart()" style="position:relative">
+      🛒
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">New Summer Collection 2025</p>
+    <h1 class="hero-title">
+      Where Every Room<br>Tells a <em>Story</em>
+    </h1>
+    <p class="hero-sub">
+      Discover thoughtfully crafted furniture and décor pieces that transform your home into a curated sanctuary.
+    </p>
+    <div class="hero-actions">
+      <a href="#shop" class="btn-primary">Shop Now</a>
+      <a href="#collections" class="btn-ghost">View Lookbook</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=85" alt="Modern living room" class="hero-img">
+    <div class="hero-badge">
+      <div class="badge-num">500+</div>
+      <div class="badge-label">Curated Products</div>
+    </div>
+  </div>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">🚚</span> Free Shipping Over ₹4,999</div>
+  <div class="trust-item"><span class="icon">↩️</span> 30-Day Returns</div>
+  <div class="trust-item"><span class="icon">🛡️</span> 2-Year Warranty</div>
+  <div class="trust-item"><span class="icon">💳</span> Secure Payments</div>
+  <div class="trust-item"><span class="icon">⭐</span> 4.9/5 Customer Rating</div>
+</div>
+
+<!-- Categories -->
+<section class="section" id="collections">
+  <div class="section-header">
+    <p class="section-eyebrow">Browse by Room</p>
+    <h2 class="section-title">Shop Our <em>Collections</em></h2>
+    <p class="section-sub">Every corner of your home deserves intentional design.</p>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=80" alt="Living Room">
+      <div class="cat-overlay">
+        <div class="cat-label">Living Room</div>
+        <div class="cat-count">142 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=600&q=80" alt="Bedroom">
+      <div class="cat-overlay">
+        <div class="cat-label">Bedroom</div>
+        <div class="cat-count">98 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Kitchen">
+      <div class="cat-overlay">
+        <div class="cat-label">Kitchen</div>
+        <div class="cat-count">76 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80" alt="Home Office">
+      <div class="cat-overlay">
+        <div class="cat-label">Home Office</div>
+        <div class="cat-count">54 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600&q=80" alt="Outdoor">
+      <div class="cat-overlay">
+        <div class="cat-label">Outdoor</div>
+        <div class="cat-count">38 products</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="section" id="shop" style="background:var(--white);">
+  <div class="section-header">
+    <p class="section-eyebrow">Handpicked for You</p>
+    <h2 class="section-title">Bestselling <em>Pieces</em></h2>
+    <p class="section-sub">Our most-loved items, crafted for lasting style and comfort.</p>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setTab(this,'all')">All Products</button>
+    <button class="filter-tab" onclick="setTab(this,'furniture')">Furniture</button>
+    <button class="filter-tab" onclick="setTab(this,'lighting')">Lighting</button>
+    <button class="filter-tab" onclick="setTab(this,'decor')">Décor</button>
+    <button class="filter-tab" onclick="setTab(this,'textiles')">Textiles</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- Featured Banner -->
+<section class="featured-banner">
+  <div class="fb-left">
+    <p class="fb-eyebrow">Editor's Choice</p>
+    <h2 class="fb-title">The Arco<br><em>Floor Lamp</em></h2>
+    <p class="fb-text">
+      A masterpiece of Scandinavian minimalism — sculptural, warm, and perfectly balanced. Designed to anchor any room with effortless elegance.
+    </p>
+    <div class="fb-price">Starting from <strong>₹12,499</strong></div>
+    <button class="btn-primary" onclick="addToCart({name:'Arco Floor Lamp',price:12499,img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=200&q=80'})">Add to Cart</button>
+  </div>
+  <div class="fb-right">
+    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80" alt="Arco Floor Lamp">
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-bar">
+  <div>
+    <div class="stat-num">12<span>K+</span></div>
+    <div class="stat-label">Happy Customers</div>
+  </div>
+  <div>
+    <div class="stat-num">500<span>+</span></div>
+    <div class="stat-label">Products Listed</div>
+  </div>
+  <div>
+    <div class="stat-num">48<span>h</span></div>
+    <div class="stat-label">Avg. Delivery</div>
+  </div>
+  <div>
+    <div class="stat-num">4.9<span>★</span></div>
+    <div class="stat-label">Average Rating</div>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<section class="section testimonials-bg">
+  <div class="section-header">
+    <p class="section-eyebrow">Customer Stories</p>
+    <h2 class="section-title">Loved by <em>Homemakers</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"UrbanNest completely transformed my living room. The quality is exceptional and the pieces arrived beautifully packaged. I'll never shop anywhere else for home decor."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://i.pravatar.cc/88?img=47" alt="Priya"></div>
+        <div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Mumbai, India</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The walnut dining table is the centrepiece of our home now. Solid craftsmanship, gorgeous finish, and arrived ahead of schedule. Absolutely worth every rupee."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://i.pravatar.cc/88?img=12" alt="Rahul"></div>
+        <div><div class="testi-name">Rahul Menon</div><div class="testi-loc">Bangalore, India</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I was skeptical about buying furniture online but UrbanNest proved me wrong. The velvet sofa looks even better in person and their customer service is outstanding."</p>
+      <div class="testi-author">
+        <div class="testi-avatar"><img src="https://i.pravatar.cc/88?img=32" alt="Ananya"></div>
+        <div><div class="testi-name">Ananya Iyer</div><div class="testi-loc">Chennai, India</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <h2>Join the UrbanNest Circle</h2>
+  <p>Get early access to new collections, exclusive discounts, and interior design inspiration.</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Your email address">
+    <button>Subscribe</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#">Urban<span>Nest</span></a>
+      <p>Thoughtfully designed furniture and décor for modern urban living. Crafted for the way you actually live.</p>
+      <div class="social-links">
+        <button class="social-link">𝕏</button>
+        <button class="social-link">in</button>
+        <button class="social-link">ig</button>
+        <button class="social-link">▶</button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">Living Room</a></li>
+        <li><a href="#">Bedroom</a></li>
+        <li><a href="#">Kitchen & Dining</a></li>
+        <li><a href="#">Home Office</a></li>
+        <li><a href="#">Outdoor</a></li>
+        <li><a href="#">Sale Items</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Warranty</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About UrbanNest</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press & Media</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 UrbanNest. All rights reserved.</span>
+    <div class="footer-pay">
+      <span class="pay-chip">VISA</span>
+      <span class="pay-chip">MC</span>
+      <span class="pay-chip">UPI</span>
+      <span class="pay-chip">EMI</span>
+      <span class="pay-chip">COD</span>
+    </div>
+    <span>Made with ♥ in India</span>
+  </div>
+</footer>
+
+<!-- Cart Overlay & Drawer -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-total">
+      <span>Subtotal</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Products Data ──
+const products = [
+  { id:1, name:'Breda Velvet Sofa', category:'furniture', price:34999, oldPrice:42999, tag:'sale', stars:'★★★★★', img:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&q=80' },
+  { id:2, name:'Mori Pendant Light', category:'lighting', price:8499, tag:'new', stars:'★★★★☆', img:'https://images.unsplash.com/photo-1524484485831-a92ffc0de03f?w=500&q=80' },
+  { id:3, name:'Linen Throw Blanket', category:'textiles', price:2999, stars:'★★★★★', img:'https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=500&q=80' },
+  { id:4, name:'Solid Walnut Coffee Table', category:'furniture', price:18999, oldPrice:22999, tag:'sale', stars:'★★★★★', img:'https://images.unsplash.com/photo-1532372576444-dda954194ad0?w=500&q=80' },
+  { id:5, name:'Rattan Accent Chair', category:'furniture', price:12499, tag:'new', stars:'★★★★☆', img:'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=500&q=80' },
+  { id:6, name:'Ceramic Vase Set', category:'decor', price:3299, stars:'★★★★★', img:'https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=500&q=80' },
+  { id:7, name:'Brass Arc Floor Lamp', category:'lighting', price:11999, stars:'★★★★☆', img:'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&q=80' },
+  { id:8, name:'Handwoven Jute Rug', category:'textiles', price:6999, oldPrice:8499, tag:'sale', stars:'★★★★★', img:'https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=500&q=80' },
+];
+
+let cart = [];
+let activeFilter = 'all';
+
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.tag ? `<span class="product-tag ${p.tag}">${p.tag === 'sale' ? 'Sale' : 'New'}</span>` : ''}
+        <div class="product-actions">
+          <button title="Wishlist">♡</button>
+          <button title="Quick view">👁</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-stars">${p.stars}</div>
+            <div class="product-price">
+              ₹${p.price.toLocaleString('en-IN')}
+              ${p.oldPrice ? `<span class="old">₹${p.oldPrice.toLocaleString('en-IN')}</span>` : ''}
+            </div>
+          </div>
+          <button class="add-btn" onclick='addToCart(${JSON.stringify({name:p.name,price:p.price,img:p.img})})'>+ Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setTab(btn, filter) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = filter;
+  renderProducts(filter);
+}
+
+// ── Cart ──
+function addToCart(item) {
+  const existing = cart.find(c => c.name === item.name);
+  if (existing) existing.qty++;
+  else cart.push({ ...item, qty: 1 });
+  updateCartUI();
+  showToast(`✓ ${item.name} added to cart`);
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if (cart.length === 0) {
+    body.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty.<br>Start adding pieces you love.</p></div>`;
+    foot.style.display = 'none';
+  } else {
+    body.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${i},-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i},1)">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString('en-IN');
+    foot.style.display = 'block';
+  }
+}
+
+function changeQty(i, delta) {
+  cart[i].qty += delta;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  updateCartUI();
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+// ── Toast ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── Init ──
+renderProducts('all');
+updateCartUI();
+</script>
+</body>
+</html>
